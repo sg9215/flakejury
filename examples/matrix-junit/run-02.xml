@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="run-02" tests="8">
+  <testcase classname="checkout" name="test_full_flow" time="1.08"/>
+  <testcase classname="payments" name="test_retry_backoff" time="0.88"><failure message="GatewayError: upstream returned 503 for /v2/payments (attempt 2 of 3)"/></testcase>
+  <testcase classname="search" name="test_fuzzy_match" time="2.10"/>
+  <testcase classname="legacy" name="test_import_legacy" time="0.05"><failure message="ImportError: cannot import name 'LegacyParser' from 'legacy.compat'"/></testcase>
+  <testcase classname="reports" name="test_export_pdf" time="1.62"><failure message="PDFExportError: gs process returned 139 for report-4f2a.pdf"/></testcase>
+  <testcase classname="windows" name="test_registry_keys" time="0.00"><skipped message="skip: Windows-only registry fixtures"/></testcase>
+  <testcase classname="auth" name="test_new_login_flow" time="0.21"/>
+  <testcase classname="i18n" name="test_unicode_名前レポート" time="0.71"/>
+</testsuites>

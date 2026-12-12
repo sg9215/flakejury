@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="run-05" tests="8">
+  <testcase classname="checkout" name="test_full_flow" time="1.09"/>
+  <testcase classname="payments" name="test_retry_backoff" time="0.92"><failure message="GatewayError: upstream returned 503 for /v2/payments (attempt 3 of 3)"/></testcase>
+  <testcase classname="search" name="test_fuzzy_match" time="8.94"><failure type="Timeout" message="TimeoutError: fuzzy search exceeded 8760ms budget"/></testcase>
+  <testcase classname="legacy" name="test_import_legacy" time="0.04"><failure message="ImportError: cannot import name 'LegacyParser' from 'legacy.compat'"/></testcase>
+  <testcase classname="auth" name="test_new_login_flow" time="0.20"/>
+  <testcase classname="reports" name="test_export_pdf" time="1.51"/>
+  <testcase classname="windows" name="test_registry_keys" time="0.00"><skipped message="skip: Windows-only registry fixtures"/></testcase>
+  <testcase classname="i18n" name="test_unicode_名前レポート" time="0.68"/>
+</testsuites>

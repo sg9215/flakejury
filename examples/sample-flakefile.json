@@ -1,0 +1,83 @@
+{
+  "deselect_all": "pytest -m \"not flakejury_quarantine\"",
+  "deselect_each": [
+    "pytest --deselect payments::test_retry_backoff",
+    "pytest --deselect reports::test_export_pdf",
+    "pytest --deselect search::test_fuzzy_match"
+  ],
+  "disclaimer": "Draft plan only. A human must review and apply quarantine changes; flakejury never edits tests by itself.",
+  "flaky_tests": [
+    {
+      "evidence": {
+        "ci95": [
+          0.096771,
+          0.700007
+        ],
+        "executions": 6,
+        "fails": 2,
+        "failure_signatures": [
+          "sig-f778f011ee"
+        ],
+        "flake_rate": 0.333333,
+        "last_outcome": "passed",
+        "passed": 4,
+        "runs_observed": 6,
+        "skipped": 0
+      },
+      "marker": "flaky_test_retry_backoff",
+      "test_id": "payments::test_retry_backoff",
+      "unquarantine_runs_to_trust_95": 8
+    },
+    {
+      "evidence": {
+        "ci95": [
+          0.187616,
+          0.812384
+        ],
+        "executions": 6,
+        "fails": 3,
+        "failure_signatures": [
+          "sig-ee219da4f4"
+        ],
+        "flake_rate": 0.5,
+        "last_outcome": "failed",
+        "passed": 3,
+        "runs_observed": 6,
+        "skipped": 0
+      },
+      "marker": "flaky_test_export_pdf",
+      "test_id": "reports::test_export_pdf",
+      "unquarantine_runs_to_trust_95": 5
+    },
+    {
+      "evidence": {
+        "ci95": [
+          0.299993,
+          0.903229
+        ],
+        "executions": 6,
+        "fails": 4,
+        "failure_signatures": [
+          "sig-52b2c9746b"
+        ],
+        "flake_rate": 0.666667,
+        "last_outcome": "timeout",
+        "passed": 2,
+        "runs_observed": 6,
+        "skipped": 0
+      },
+      "marker": "flaky_test_fuzzy_match",
+      "test_id": "search::test_fuzzy_match",
+      "unquarantine_runs_to_trust_95": 3
+    }
+  ],
+  "generated_by": "flakejury 1.0.0",
+  "schema": "flakejury.flakefile/1",
+  "shared_marker": "flakejury_quarantine",
+  "thresholds": {
+    "min_runs": 5,
+    "starve_ms": 5000
+  },
+  "tickets_truncated": false,
+  "tickets_written": 3
+}

@@ -1,0 +1,274 @@
+{
+  "engine": "flakejury 1.0.0",
+  "inputs": [
+    {
+      "kind": "junit",
+      "name": "run-01.xml",
+      "sha256_12": "e399a0dc6be8"
+    },
+    {
+      "kind": "junit",
+      "name": "run-02.xml",
+      "sha256_12": "7453baaf1c4c"
+    },
+    {
+      "kind": "junit",
+      "name": "run-03.xml",
+      "sha256_12": "2d2e06665f48"
+    },
+    {
+      "kind": "junit",
+      "name": "run-04.xml",
+      "sha256_12": "0ded9b9c8da9"
+    },
+    {
+      "kind": "junit",
+      "name": "run-05.xml",
+      "sha256_12": "01a5064e0f8f"
+    },
+    {
+      "kind": "junit",
+      "name": "run-06.xml",
+      "sha256_12": "823ba4447806"
+    }
+  ],
+  "schema": "flakejury.verdicts/1",
+  "summary": {
+    "clue_count": 1,
+    "counts": {
+      "FAILING": 1,
+      "FLAKY": 3,
+      "HUNG JURY": 1,
+      "SKIPPED": 1,
+      "STABLE": 2
+    },
+    "flake_density": 0.375,
+    "run_count": 6,
+    "starved_flaky": 1,
+    "test_count": 8
+  },
+  "tests": [
+    {
+      "ci95": [
+        0.0,
+        0.489891
+      ],
+      "fail_streak": 0,
+      "fails": 0,
+      "first_run": "run-01",
+      "last_outcome": "passed",
+      "last_run": "run-05",
+      "n_exec": 4,
+      "n_total": 4,
+      "pass_streak": 4,
+      "passed": 4,
+      "position_clue": null,
+      "predecessor_clue": null,
+      "rate": 0.0,
+      "runs_to_trust_95": null,
+      "signatures": [],
+      "skipped": 0,
+      "starved": null,
+      "test_id": "auth::test_new_login_flow",
+      "verdict": "HUNG JURY"
+    },
+    {
+      "ci95": [
+        0.0,
+        0.390334
+      ],
+      "fail_streak": 0,
+      "fails": 0,
+      "first_run": "run-01",
+      "last_outcome": "passed",
+      "last_run": "run-06",
+      "n_exec": 6,
+      "n_total": 6,
+      "pass_streak": 6,
+      "passed": 6,
+      "position_clue": null,
+      "predecessor_clue": null,
+      "rate": 0.0,
+      "runs_to_trust_95": null,
+      "signatures": [],
+      "skipped": 0,
+      "starved": null,
+      "test_id": "checkout::test_full_flow",
+      "verdict": "STABLE"
+    },
+    {
+      "ci95": [
+        0.0,
+        0.390334
+      ],
+      "fail_streak": 0,
+      "fails": 0,
+      "first_run": "run-01",
+      "last_outcome": "passed",
+      "last_run": "run-06",
+      "n_exec": 6,
+      "n_total": 6,
+      "pass_streak": 6,
+      "passed": 6,
+      "position_clue": null,
+      "predecessor_clue": null,
+      "rate": 0.0,
+      "runs_to_trust_95": null,
+      "signatures": [],
+      "skipped": 0,
+      "starved": null,
+      "test_id": "i18n::test_unicode_名前レポート",
+      "verdict": "STABLE"
+    },
+    {
+      "ci95": [
+        0.609666,
+        1.0
+      ],
+      "fail_streak": 6,
+      "fails": 6,
+      "first_run": "run-01",
+      "last_outcome": "failed",
+      "last_run": "run-06",
+      "n_exec": 6,
+      "n_total": 6,
+      "pass_streak": 0,
+      "passed": 0,
+      "position_clue": null,
+      "predecessor_clue": null,
+      "rate": 1.0,
+      "runs_to_trust_95": null,
+      "signatures": [
+        {
+          "count": 6,
+          "excerpt": "ImportError: cannot import name 'LegacyParser' from 'legacy.compat'",
+          "sig": "sig-82a7c43693"
+        }
+      ],
+      "skipped": 0,
+      "starved": false,
+      "test_id": "legacy::test_import_legacy",
+      "verdict": "FAILING"
+    },
+    {
+      "ci95": [
+        0.096771,
+        0.700007
+      ],
+      "fail_streak": 1,
+      "fails": 2,
+      "first_run": "run-01",
+      "last_outcome": "passed",
+      "last_run": "run-06",
+      "n_exec": 6,
+      "n_total": 6,
+      "pass_streak": 2,
+      "passed": 4,
+      "position_clue": null,
+      "predecessor_clue": null,
+      "rate": 0.333333,
+      "runs_to_trust_95": 8,
+      "signatures": [
+        {
+          "count": 2,
+          "excerpt": "GatewayError: upstream returned 503 for /v2/payments (attempt 2 of 3)",
+          "sig": "sig-f778f011ee"
+        }
+      ],
+      "skipped": 0,
+      "starved": false,
+      "test_id": "payments::test_retry_backoff",
+      "verdict": "FLAKY"
+    },
+    {
+      "ci95": [
+        0.187616,
+        0.812384
+      ],
+      "fail_streak": 1,
+      "fails": 3,
+      "first_run": "run-01",
+      "last_outcome": "failed",
+      "last_run": "run-06",
+      "n_exec": 6,
+      "n_total": 6,
+      "pass_streak": 1,
+      "passed": 3,
+      "position_clue": null,
+      "predecessor_clue": {
+        "after": "legacy::test_import_legacy",
+        "failing_share": 1.0,
+        "note": "UNVERIFIED: correlation across runs is a lead, not a proof",
+        "passing_share": 0.0
+      },
+      "rate": 0.5,
+      "runs_to_trust_95": 5,
+      "signatures": [
+        {
+          "count": 3,
+          "excerpt": "PDFExportError: gs process returned 139 for report-4f2a.pdf",
+          "sig": "sig-ee219da4f4"
+        }
+      ],
+      "skipped": 0,
+      "starved": false,
+      "test_id": "reports::test_export_pdf",
+      "verdict": "FLAKY"
+    },
+    {
+      "ci95": [
+        0.299993,
+        0.903229
+      ],
+      "fail_streak": 3,
+      "fails": 4,
+      "first_run": "run-01",
+      "last_outcome": "timeout",
+      "last_run": "run-06",
+      "n_exec": 6,
+      "n_total": 6,
+      "pass_streak": 2,
+      "passed": 2,
+      "position_clue": null,
+      "predecessor_clue": null,
+      "rate": 0.666667,
+      "runs_to_trust_95": 3,
+      "signatures": [
+        {
+          "count": 4,
+          "excerpt": "TimeoutError: fuzzy search exceeded 8500ms budget",
+          "sig": "sig-52b2c9746b"
+        }
+      ],
+      "skipped": 0,
+      "starved": true,
+      "test_id": "search::test_fuzzy_match",
+      "verdict": "FLAKY"
+    },
+    {
+      "ci95": null,
+      "fail_streak": 0,
+      "fails": 0,
+      "first_run": "run-01",
+      "last_outcome": null,
+      "last_run": "run-06",
+      "n_exec": 0,
+      "n_total": 6,
+      "pass_streak": 0,
+      "passed": 0,
+      "position_clue": null,
+      "predecessor_clue": null,
+      "rate": 0.0,
+      "runs_to_trust_95": null,
+      "signatures": [],
+      "skipped": 6,
+      "starved": null,
+      "test_id": "windows::test_registry_keys",
+      "verdict": "SKIPPED"
+    }
+  ],
+  "thresholds": {
+    "min_runs": 5,
+    "starve_ms": 5000
+  }
+}

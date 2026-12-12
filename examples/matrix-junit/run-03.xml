@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="run-03" tests="8">
+  <testcase classname="checkout" name="test_full_flow" time="1.15"/>
+  <testcase classname="payments" name="test_retry_backoff" time="0.29"/>
+  <testcase classname="search" name="test_fuzzy_match" time="1.95"/>
+  <testcase classname="legacy" name="test_import_legacy" time="0.04"><failure message="ImportError: cannot import name 'LegacyParser' from 'legacy.compat'"/></testcase>
+  <testcase classname="auth" name="test_new_login_flow" time="0.18"/>
+  <testcase classname="reports" name="test_export_pdf" time="1.44"/>
+  <testcase classname="windows" name="test_registry_keys" time="0.00"><skipped message="skip: Windows-only registry fixtures"/></testcase>
+  <testcase classname="i18n" name="test_unicode_名前レポート" time="0.63"/>
+</testsuites>

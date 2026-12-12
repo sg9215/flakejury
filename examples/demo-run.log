@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.0.0, pluggy-1.4.0
+cachedir: .pytest_cache
+rootdir: /srv/app
+configfile: pytest.ini
+plugins: rerunfailures-13.0, cov-5.0.0
+collected 4 items
+
+tests/test_api.py::test_health PASSED [ 25%]
+tests/test_api.py::test_auth PASSED [ 50%]
+tests/test_db.py::test_pool FAILED [ 75%]
+tests/test_db.py::test_migrate ERROR [100%]
+
+=================================== FAILURES ===================================
+________________________________ test_pool _____________________________________
+    def test_pool():
+        pool = registry.connect()
+>       assert pool.size == 3
+E       assert 4 == 3
+tests/test_db.py:14: AssertionError
+==================================== ERRORS ====================================
+_______________________________ test_migrate ___________________________________
+    def test_migrate():
+>       engine = Engine.from_env()
+E       ConnectionError: db-migrate.internal:5432 refused
+tests/test_db.py:31: ConnectionError
+=========================== short test summary info ============================
+FAILED tests/test_db.py::test_pool - assert 4 == 3
+ERROR tests/test_db.py::test_migrate - ConnectionError
+========================= 2 failed, 1 error, 2 passed in 3.41s =========================
