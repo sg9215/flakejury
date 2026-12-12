@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip  # foundry:ignore
+          pip install -r requirements-dev.txt  # foundry:ignore
+      - name: Run test suite (offline, no network, no accounts)
+        run: python -m pytest tests/ -q
+      - name: Engine self-check
+        run: python scripts/flakejury.py selfcheck
+      - name: Demo pipeline smoke test (planted verdicts)
+        run: python scripts/flakejury.py demo --out demo-output
+      - name: Verify demo artifacts exist
+        run: |
+          test -s demo-output/verdicts.md
+          test -s demo-output/verdicts.json
+          test -s demo-output/flakejury-flakefile.json
+      - name: Prove the gate detects instability
+        run: |
+          set +e
+          python scripts/flakejury.py analyze examples/matrix-junit \
+            --starve-ms 5000 --ci --out gate-output
+          rc=$?
+          set -e
+          test $rc -eq 1
+      - name: Prove the gate passes a clean matrix
+        run: |
+          mkdir -p clean-matrix
+          for i in 1 2 3 4 5; do
+            printf '<?xml version="1.0"?><testsuites name="r%d"><testsuite><testcase classname="a" name="t" time="0.1"/></testsuite></testsuites>' "$i" > "clean-matrix/run-$i.xml"
+          done
+          python scripts/flakejury.py analyze clean-matrix --ci --out clean-output
